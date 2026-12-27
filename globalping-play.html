@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>雾港钓记 · 白鹭归航</title>
+<meta name="description" content="你在一艘陌生的船上醒来。收好第一尾鱼，循着四座雾钟找回船员，逆着潮汐离开。支持触控和键鼠。">
+<meta property="og:url" content="https://loserhuu.github.io/fogport-voyage/">
+<meta property="og:image" content="https://loserhuu.github.io/fogport-voyage/media/white-egret-c7e8e4ae9b8a.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="雾港钓记 · 白鹭归航，夕照下的孤舟和潮眼">
+<meta name="twitter:image" content="https://loserhuu.github.io/fogport-voyage/media/white-egret-c7e8e4ae9b8a.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="雾港钓记 · 白鹭归航">
+<meta property="og:description" content="白天追鱼，入夜听潮。逆涌里，这一竿你会收还是剪？">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="雾港钓记 · 白鹭归航">
+<meta name="twitter:description" content="白天追鱼，入夜听潮。逆涌里，这一竿你会收还是剪？">
+<meta name="application-name" content="雾港钓记">
+<meta name="apple-mobile-web-app-title" content="雾港钓记">
+<link rel="icon" type="image/png" sizes="32x32" href="media/harbor-32-6366d47a13a4.png">
+<link rel="icon" type="image/png" sizes="64x64" href="media/harbor-64-205624b7ed5a.png">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="media/harbor-180-e2366bd08f30.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c131b;color:#ffe6be;font:16px Georgia,serif;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 6%,#42282c 0%,#131c24 48%,#090d13 88%);height:100vh;height:100dvh}
+#stage{box-shadow:0 0 72px #0009;isolation:isolate;overflow:hidden;position:relative;background:#101922;min-height:1px;width:100vw;height:100%;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+button{position:absolute;top:max(8px,env(safe-area-inset-top));z-index:2;display:grid;place-items:center;width:42px;height:42px;border:1px solid #efcb9470;background:#140e13b5;color:#ffecc9;border-radius:23px;cursor:pointer}
+button svg{width:21px;height:21px;display:block;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}button:active{background:#803733}
+#back{left:max(12px,env(safe-area-inset-left))}#sound{right:max(12px,env(safe-area-inset-right))}#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:3;pointer-events:none;background:linear-gradient(165deg,#38222e 0%,#192830 57%,#0b1621);font:17px 'Songti SC',serif;color:#dbbe95;letter-spacing:3px}#loading strong{font-size:39px;letter-spacing:6px;color:#ffe8c2;margin-bottom:14px}
+#loading span{font-size:13px;color:#d1c2ac;letter-spacing:2px}
+[hidden],#loading[hidden],#sound[aria-pressed="false"] .no,#sound[aria-pressed="true"] .yes{display:none}
+#share{left:max(12px,env(safe-area-inset-left));width:auto;padding:0 13px;grid-auto-flow:column;gap:7px;color:#f6e4c0;font:15px system-ui}
+#invite{color:#ffebc4;box-sizing:border-box;text-align:center;width:min(338px,90vw);max-height:91dvh;overflow:auto;background:linear-gradient(153deg,#1d3136,#10151f 57%,#231722);border:1px solid #c3955a;box-shadow:0 12px 90px #000b;padding:18px 21px 22px;border-radius:13px;touch-action:pan-y;outline:none}
+#invite::backdrop{background-color:#070914cc}
+#invite h1{font-size:24px;letter-spacing:.12em;margin:3px 0 6px}
+#invite p{font:14px system-ui;color:#c9d8ce;margin:6px 0 14px}
+#invite img{display:block;margin:auto;width:min(205px,59vw,38vh);border-radius:4px;image-rendering:pixelated}
+#invite button{display:inline-flex;align-items:center;justify-content:center;position:static;height:45px;border-radius:6px;padding:0 13px;width:auto;min-width:110px;font:16px system-ui;margin:2px 3px}
+#invite button#closeShare{position:absolute;width:36px;height:36px;top:6px;right:4px;min-width:0;background:none;border:0;font-size:23px}
+#invite #copyLink{background:#81372d;border-color:#e4af68}
+#invite input{margin:12px auto 10px;width:100%;box-sizing:border-box;padding:6px 10px;font:13px/1.3 system-ui;color:#e7d3b5;background:#100e15;border:1px solid #88745b;border-radius:4px;user-select:text;touch-action:auto}
+#invite output{display:block;color:#a5e6d9;font:14px/1.5 system-ui;margin-top:9px}
+#invite button:active,#share:active{filter:brightness(1.23)}
+#loading{display:flex;flex-direction:column;justify-content:center;align-items:center;top:0;left:0;right:0;bottom:0;box-sizing:border-box;padding:18px 24px;pointer-events:auto;overflow:auto;background:radial-gradient(ellipse at 50% 50%,#372532 0%,#111d29 47%,#08141e 100%);letter-spacing:.04em;line-height:1.55;color:#f8e3be}
+#loading[hidden]{display:none!important}
+#loading strong{font:600 clamp(30px,9.6vw,44px)/1.3 "Songti SC",STSong,serif;letter-spacing:.15em;margin:0 -.15em 12px 0}
+#loading svg{width:180px;height:82px;max-height:20vh;margin:0 auto 16px;overflow:visible}
+#loading .wake{transform-origin:90px 58px;animation:boat 2.8s infinite ease-in-out}
+#loading .sea2{animation:rip 4s infinite ease-in-out}
+@keyframes boat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes rip{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+#loading .caps{color:#f1c184;font:14px/1.6 system-ui;letter-spacing:.28em;margin:0 0 20px .28em}
+#loading .caps:before,#loading .caps:after{content:"";display:inline-block;width:22px;height:1px;vertical-align:middle;background:#a8845e;margin:0 10px 0 6px}
+#loading .notice{font:16px/1.65 system-ui,sans-serif;color:#c0dada;max-width:28em;margin:0 0 12px}
+#loading button{height:auto;display:inline-block;position:relative;top:auto;border:1px solid #ce9e6e;border-radius:9px;width:auto;min-width:126px;min-height:48px;background:#75292a;color:#ffe9c5;font:600 16px/1.48 system-ui,sans-serif;letter-spacing:.08em;padding:11px 18px}
+#loading #launchActions{padding:8px 0;max-width:25em}
+#loading #launchActions[hidden]{display:none}
+#loading #launchHelp{display:block;letter-spacing:0;font:14px/1.6 system-ui;color:#d3c2ad;max-width:29em;margin:14px 0 0}
+#loading #launchHint{display:none}
+#loading .gleam{height:2px;width:156px;background:#3b393d;overflow:hidden;border-radius:2px;margin:6px auto}
+#loading .gleam:after{display:block;content:"";width:50%;height:100%;background:linear-gradient(to right,transparent,#ffd287,transparent);animation:glowDrift 1.8s linear infinite}
+@keyframes glowDrift{to{transform:translateX(205%)}from{transform:translateX(-105%)}}
+#loading.fail .gleam{display:none}
+#loading.fail .notice{color:#ffe0ad}
+#loading.fail .caps{margin-bottom:12px}
+#invite{position:fixed;top:0;bottom:0;left:0;right:0;height:fit-content;margin:auto;max-height:88vh;overflow:auto;z-index:6;-webkit-overflow-scrolling:touch}
+#invite:not([open]){display:none}
+#invite[open]{display:block}
+#invite>img{width:202px;max-width:100%;height:auto}
+#publicLink[hidden],#invite img[hidden],#invite button[hidden],#launchActions[hidden]{display:none!important}
+#invite input{font-size:16px}
+#invite .local-how{font-size:15px;line-height:1.65;letter-spacing:.02em;text-align:left;margin:0 0 12px}
+#invite button{min-height:46px}
+#invite:focus{outline:none}
+@media(max-height:480px){#loading svg{margin-bottom:8px;height:46px}#loading strong{font-size:26px;margin-bottom:6px}#loading .caps{margin-bottom:6px}#loading #launchHelp{margin-top:6px}#invite{box-sizing:border-box}#invite>img{width:132px}}
+@media(prefers-reduced-motion:reduce){#loading .wake,#loading .sea2,#loading .gleam:after{animation:none}}
+</style>
+<body>
+<main id="stage" aria-label="雾港钓记，竖屏钓鱼游戏">
+<div id="loading" role="status" aria-live="polite">
+<svg viewBox="0 0 180 82" aria-hidden="true">
+<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe6b0"/><stop offset="1" stop-color="#ae503f"/></linearGradient></defs>
+<path d="M56 57a34 34 0 1 1 68 0Z" fill="url(#dawn)"/>
+<g fill="#241e2b"><path d="M51 45L16 43l54-1 4 3M137 31l-26 2 13 1 28-3z"/>
+<g class="wake"><path d="M47 49l50 4 37-8-10 13-28 3-38-2zM70 38l33-3 6 17-39 3zM67 35l39-3 3 5-42 2z"/><path d="M76 36V17h1.8v19zM76 17l-14 3 14 3z"/><path d="M77 40l8-1v6l-8 1zM89 39l10-1 1 6-11 1z" fill="#ffd893"/></g></g>
+<path fill="none" stroke="#7fbfb6" stroke-width="2" d="M7 58Q36 53 71 59T129 57 172 57"/>
+<g class="sea2" fill="none" stroke="#ecb779" stroke-width="1.7"><path d="M48 68l44-2 22 1M138 66h-11M75 72h29M83 77h9"/></g></svg>
+<strong>雾港钓记</strong><div class="caps">白鹭归航</div>
+<div class="notice" id="launchText">正在备船…</div>
+<div class="gleam"></div>
+<div id="launchActions" hidden><button type="button" id="retryLaunch">重新载入</button>
+<span id="launchHelp"></span></div>
+<noscript>请在允许 JavaScript 的系统浏览器打开。聊天软件的文件预览可能只能显示标题。</noscript></div>
+<button id="share" aria-haspopup="dialog" aria-controls="invite" title="分享试玩"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7.3-4M8 13.5l7.3 4"/></svg>分享</button>
+<dialog id="invite" aria-labelledby="inviteTitle">
+<button id="closeShare" aria-label="关闭分享" type="button">×</button>
+<h1 id="inviteTitle">雾港钓记</h1>
+<p>扫码登船，或把链接发给朋友</p>
+<img hidden alt="本页试玩二维码">
+<input id="publicLink" aria-label="公开试玩链接" value="" readonly>
+<div><button id="copyLink" type="button">复制链接</button><button id="sendLink" type="button" hidden>分享给朋友</button></div>
+<output id="shareResult" aria-live="polite">每位玩家的进度都留在自己的设备上</output>
+</dialog>
+<button id="back" hidden aria-label="返回封面" title="返回封面"><svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></svg></button>
+<button id="sound" aria-pressed="false" aria-label="静音" title="切换声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="yes" d="M15.5 9q3 3 0 6m3-9q6 6 0 12"/><path class="no" d="m16 10 5 5m0-5-5 5"/></svg></button>
+</main>
+
+<script>(function(){
+ var el=document.getElementById('loading'),msg=document.getElementById('launchText'),act=document.getElementById('launchActions'),note=document.getElementById('launchHelp');
+ var file=/^(file|content|blob):$/i.test(location.protocol),done=false,touched=false;
+ var retry=document.getElementById('retryLaunch'),timer,delay;
+ function fail(c){
+  if(done)return;
+  touched=true;
+  clearTimeout(timer); clearTimeout(delay);
+  el.className='fail';
+  msg.textContent= c==='img'?'海湾画面未能载入':c==='slow'?'这次备船有点久':c==='fetch'?'游戏文件未能下载':'当前浏览器未能启动游戏';
+  var tip=file?'请先将完整文件保存到设备，解压后用系统浏览器打开。聊天软件的文件预览可能无法运行游戏。':'可点下方重试。若从微信或抖音打开，请点右上角的菜单，选择在系统浏览器中打开。';
+  if(c==='slow'&&!file)tip='仍在尝试连接，进度不会重置。也可点下方重试，或切换网络后用系统浏览器打开。';
+  note.textContent=tip;
+  act.hidden=false;
+ }
+ retry.onclick=function(){retry.disabled=true;location.reload();};
+ window.fogportBoot={
+  fail:fail,
+  stage:function(t){if(!done&&!touched)msg.textContent=t},
+  ready:function(){
+    done=true;clearTimeout(timer);clearTimeout(delay);el.hidden=true;
+    if(el.parentNode)el.parentNode.removeChild(el);
+  }
+ };
+ if(window.addEventListener){
+  window.addEventListener('error',function(e){
+    var x=e.target;
+    if(x&&x.tagName==='SCRIPT'&&x.id==='gameCode')fail('fetch');
+    else if(x===window&&e.message)fail('syntax');
+  },true);
+ }
+ delay=setTimeout(function(){if(!done&&!touched)msg.textContent='正在等待船舱就绪…'},3800);
+ timer=setTimeout(function(){fail('slow')},9500);
+}());</script>
+<script id="gameCode" defer src="media/globalping-voyage-180d4f5ea26e.js"></script>
+<!-- Copyright 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name Source
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+==========================================================-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+==========================================================-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting == in part or in whole == any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+<!--
+The MIT License (MIT)
+
+Copyright (c) 2012 Ryan Day
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+```
+Dijkstra path-finding functions. Adapted from the Dijkstar Python project.
+
+Copyright (C) 2008
+  Wyatt Baldwin <self@wyattbaldwin.com>
+  All rights reserved
+
+Licensed under the MIT license.
+
+  http://www.opensource.org/licenses/mit-license.php
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+-->
+</body></html>
