@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J8x4XlV5R/FlbbfbBYnMPWmy3ME3Tl4zqqe4oHpm1Is='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>创作者素材 · 保存到电脑</title>
+<style>
+:root{color-scheme:light;--sea:#113c42;--deep:#102f34;--ink:#14383c;--sub:#536c6d;--teal:#0c6764;--gold:#f0c684;--rule:#d9dfd6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#e9eee9;color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:740px;width:calc(100% - 32px);margin:clamp(16px,3vh,36px) auto 24px}
+article{overflow:hidden;border:1px solid #c3d2ca;border-radius:18px;background:#fffefa;box-shadow:0 18px 56px #103b4212}
+header{isolation:isolate;position:relative;overflow:hidden;background:#123a41;color:#fff7e8;padding:18px 30px 20px}
+header svg{z-index:-1;position:absolute;right:0;top:0;height:100%;max-width:72%;object-fit:cover}
+.name{font-size:14px;letter-spacing:.13em;color:var(--gold);font-weight:600}
+h1{font-size:clamp(25px,4vw,33px);margin:6px 0 4px;line-height:1.45;letter-spacing:.04em}
+.stats{font-size:14px;color:#d8e7df}
+.body{padding:18px 30px 13px}
+ul{margin:7px 0 18px;padding:0}
+li{list-style:none;display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid var(--rule);padding:7px 0}
+.num{font-size:14px;background:#e6f0ec;color:#0a625f;letter-spacing:.03em;font-weight:700;padding:5px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+li:nth-child(2) .num,li:nth-child(3) .num{background:#ffeccc;color:#904a1f}
+.tip{color:var(--sub);font-size:13px;margin-bottom:5px}
+ul{margin-bottom:12px}
+.single{flex-shrink:0}
+#note{overflow-wrap:anywhere}
+.title{min-width:0;overflow-wrap:anywhere;flex:1;font-size:15px;font-weight:600}
+small{display:block;color:var(--sub);font-size:13px;line-height:1.55;font-weight:400}
+button{font-family:inherit;font-size:14px;cursor:pointer;color:var(--teal);background:none;border:0;border-radius:8px;padding:10px 12px;font-weight:600;min-height:41px}
+button:not(:disabled):hover{background:#e4efeb}
+button:focus-visible,input:focus-visible{outline:3px solid #e6a84e;outline-offset:2px}
+button:disabled{cursor:wait;opacity:.62}
+footer{margin:16px auto 0;color:var(--sub);font-size:13px;text-align:center}
+footer p{margin:4px 0}
+.actions{display:flex;gap:12px;margin-top:16px}
+#primary{background:#105958;color:white;font-weight:600;flex:1;line-height:1.35;font-size:16px;min-height:51px;padding:13px 16px}
+#primary:hover:not(:disabled){background:#0b4546}
+#zip{background:#fffefa;border:1px solid #8caca8;padding:12px 20px}
+#zip:not(:disabled):hover{background:#e9f2ef}
+#notice{font-size:14px;min-height:23px;overflow-wrap:anywhere;}
+#note{color:var(--sub);font-size:13px;margin:4px 0 0}
+#notice.error{color:#9f3c25}
+#notice.good,.done{color:#08635b;font-weight:600}
+#unlock{background:#fcf0d9;margin:19px 0 0;border-radius:9px;padding:16px;color:#6a4b22;font-size:14px}
+#unlock input{box-sizing:border-box;min-width:80px;flex:1;border-radius:6px;border:1px solid #ae946a;background:#fff;color:var(--ink);font-size:14px;padding:7px}
+#unlock div{display:flex;gap:7px;margin-top:9px}
+progress{width:100%;height:7px;appearance:none;margin:12px 0 0;border:none;background:#ddeae3;border-radius:4px;overflow:hidden}
+progress::-webkit-progress-bar{background:#ddeae3}
+progress::-webkit-progress-value{background:var(--teal)}
+#alert{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:515px){main{width:calc(100% - 20px);margin:14px auto}header{padding:23px 18px}header svg{right:-54px;max-width:none;opacity:.67}.body{padding:15px 15px 10px}li{gap:8px;min-height:52px}.num{font-size:12px;padding:4px}.title{font-size:15px}small{font-size:12px}.single{padding:10px 4px;font-size:13px}.actions{flex-direction:column;gap:8px}footer{padding:0 10px}.name{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+<svg viewBox="0 0 420 186" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" x2=".9" y1=".3" y2=".6"><stop stop-color="#123a41"/><stop offset=".6" stop-color="#236069"/><stop offset="1" stop-color="#53888a"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#123a41"/><stop offset=".58" stop-color="#123a41" stop-opacity="0"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffeabe"/><stop offset="1" stop-color="#efad6a"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H420V186H0z"/>
+<circle cx="278" cy="82" r="53" fill="url(#sun)"/>
+<path fill="#8ab0ad" d="M77 90l67-6 19-5 44 1 59 4-59 4-25-1-25 4zm130-34 28-5 40 4-22 3zm98 11 28-4 54 5H329z" opacity=".6"/>
+<path fill="#2e6269" d="M0 120l69-17 43 8 29-15 24 8 40-11 13 5 20 14 22 4 45-17 33 12 40-22 42 5v42H0Z"/>
+<path fill="#26606b" d="M0 121h420v65H0z"/>
+<path fill="#ecbd81" d="M244 121h57l-19 3-29-1zm-11 8 45-3 26 2-33 2zm50 5-8 2-9-1-14 3-18-2zm-35 10 30-4-10 4-17 1zm7 7 12-1-4 2-18 1z"/>
+<path d="M318 116l32-10 10 3 23-15 10 5 27-8v58l-30-6-49-12-35-3z" fill="#163a41"/>
+<path d="M331 109l2-38h17l3 43z" fill="#f2ce96"/><path d="M332 85l19-8v11l-20 9z" fill="#bb6040"/>
+<path fill="#123740" d="M343 71h7l3 43-10-1zm-14-4h25v6h-25zm3-12h19v13h-19zm-3 0 12-11 13 11z"/><path d="M337 57h6v8h-6z" fill="#fff6ce"/>
+<path fill="#ffe3a3" d="M337 57l-146-43 146 51z" opacity=".23"/>
+<path d="M196 149l24-2 9-3 7 2-7 8h-26zm8-11h13v10h-13zm7-19h2v21h-2zm1 0 10 3-10 2z" fill="#102d36"/>
+<path d="M206 140h5v3h-5z" fill="#fbc67f"/>
+<path d="M117 158l101-4-17 4-29 2zm176-12 25-2 29 3-38 2zm-3 18 65 4 30-6 35 10v14H0v-15l85 4 30-8 59 9z" fill="#17434d"/>
+<path d="M181 41l8 1 4 4 7-6 6 1-8 3-4 6-6-5zm26-12 7 1 4 3 6-4 4 1-6 3-4 4-4-4z" fill="#14383e"/>
+<path d="M0 0H420V186H0z" fill="url(#shade)"/></svg>
+<div class="name">创作者资料　/　抖音主页</div>
+<h1>保存到电脑</h1>
+<div class="stats">8 份文件　·　15.4 MB</div>
+</header>
+<div class="body">
+<noscript>请在电脑上的 Edge 或 Chrome 中开启 JavaScript 后重新打开。</noscript>
+<div id="unlock" hidden>此页面只在你的电脑上解密。请从原对话复制完整的保存链接，或粘贴链接中 # 后的解密码。<div><input id="full" placeholder="完整链接或解密码" type="password" autocomplete="off" aria-label="完整的保存链接"><button id="verify">继续</button></div></div>
+<div role="status" aria-live="polite">
+<div id="notice">正在检查保存环境…</div>
+<div id="note"></div>
+<progress id="bar" value="0" max="100" hidden></progress>
+</div>
+<div class="actions">
+<button id="primary" disabled>选择文件夹，保存整套素材</button>
+<button id="zip" disabled>打包下载 ZIP</button>
+</div>
+<ul id="listing" hidden>
+<li><span aria-hidden="true" class="num">00</span><div class="title"><span class="filetitle"></span><small class="done"></small></div><button class="single" disabled>单独保存</button></li>
+<li><span aria-hidden="true" class="num">01</span><div class="title"><span class="filetitle"></span><small class="done"></small></div><button class="single" disabled>单独保存</button></li>
+<li><span aria-hidden="true" class="num">02</span><div class="title"><span class="filetitle"></span><small class="done"></small></div><button class="single" disabled>单独保存</button></li>
+<li><span aria-hidden="true" class="num">03</span><div class="title"><span class="filetitle"></span><small class="done"></small></div><button class="single" disabled>单独保存</button></li>
+<li><span aria-hidden="true" class="num">04</span><div class="title"><span class="filetitle"></span><small class="done"></small></div><button class="single" disabled>单独保存</button></li>
+<li><span aria-hidden="true" class="num">05</span><div class="title"><span class="filetitle"></span><small class="done"></small></div><button class="single" disabled>单独保存</button></li>
+<li><span aria-hidden="true" class="num">06</span><div class="title"><span class="filetitle"></span><small class="done"></small></div><button class="single" disabled>单独保存</button></li>
+<li><span aria-hidden="true" class="num">07</span><div class="title"><span class="filetitle"></span><small class="done"></small></div><button class="single" disabled>单独保存</button></li>
+</ul>
+<p class="tip" id="tip" hidden>保存后，双击 00 网页预览主页和复制文案。若使用 ZIP，请先完整解压，保留所有文件在同一目录。</p>
+</div>
+</article>
+<footer>请勿转发含解密码的链接。页面在你的浏览器中解密并校验文件。</footer>
+</main>
+<script>
+const sealed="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";let M;
+
+'use strict';
+const id=n=>document.getElementById(n),btn=id('primary'),zip=id('zip'),bar=id('bar');
+const rows=Array.from(document.querySelectorAll('.done')),singles=Array.from(document.querySelectorAll('.single'));
+const canDir=typeof window.showDirectoryPicker==='function'&&window.top===window.self;
+const canSave=typeof window.showSaveFilePicker==='function'&&window.top===window.self;
+const buffers=new Map(),parts=new Map(),encoder=new TextEncoder();
+let key=null,busy=false,prev=null;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hash=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
+const pause=n=>new Promise(resolve=>setTimeout(resolve,n));
+function msg(title,note='',state=''){
+ id('notice').textContent=title;
+ id('notice').className=state;
+ id('note').textContent=note;
+}
+function controls(lock){
+ busy=lock;
+ [btn,zip,...singles].forEach(b=>b.disabled=lock||!key);
+}
+async function unlock(input){
+ if(busy)return;
+ if(!window.isSecureContext||!window.crypto?.subtle){
+  msg('当前窗口不能安全保存文件','请复制原对话的完整链接，在电脑的 Edge 或 Chrome 中打开。','error');return;
+ }
+ try{
+  const text=input.trim().split('#').pop().replace(/^k=/,'');
+  if(!/^[\w-]{43}$/.test(text))throw Error('link');
+  const raw=b64(text.replace(/-/g,'+').replace(/_/g,'/')+'=');
+  const material=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+  const msgBox=b64(sealed);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:msgBox.slice(0,12),additionalData:encoder.encode('desktop-asset-list-v2')},material,msgBox.subarray(12));
+  M=JSON.parse(new TextDecoder().decode(plain));
+  if(!M.label||M.files.length!==rows.length)throw Error('list');
+  document.querySelector('.name').textContent=M.label+'　/　抖音主页';
+  document.title=M.label+' · 保存到电脑';
+  const titles=Array.from(document.querySelectorAll('.filetitle'));
+  M.files.forEach((f,i)=>{
+   const label=f.name.replace(/^\d+-/,'').replaceAll('-',' · ');
+   titles[i].textContent=label;
+   singles[i].setAttribute('aria-label','单独保存 '+label);
+  });
+  id('listing').hidden=false;id('tip').hidden=false;
+  key=material;
+  id('full').value='';
+  id('unlock').hidden=true;
+  if(canDir){
+   msg('选择电脑上的目标文件夹。','请选一个普通文件夹。会在其中新建「'+M.label+'」文件夹，不覆盖已有文件。');
+  }else{
+   btn.hidden=true;btn.id='no-directory';
+   zip.id='primary';
+   msg('可以把八份文件一起保存为 ZIP。','当前窗口不支持直接选文件夹。需要分别写入时，请把原链接复制到电脑的 Edge 或 Chrome 地址栏。');
+  }
+  controls(false);
+ }catch(e){
+  key=null;controls(false);
+  id('unlock').hidden=false;
+  msg('请使用原对话里的完整链接。','下载不需要 GitHub 账号。文件解密后才能保存。','error');
+ }
+}
+function chooseLabels(list){
+ for(const i of list){rows[i].textContent='';}
+}
+function progress(inds){
+ const total=inds.reduce((s,i)=>s+M.files[i].size,0);
+ let got=0;
+ for(const i of inds){
+  if(buffers.has(i))got+=M.files[i].size;
+  else for(const [name,size] of M.files[i].parts)if(parts.has(name))got+=size;
+ }
+ bar.hidden=false;bar.value=got/total*100;
+ return (got/1000000).toFixed(1)+' / '+(total/1000000).toFixed(1)+' MB';
+}
+async function fetchPart(name,size){
+ if(parts.has(name))return parts.get(name);
+ for(let attempt=0;attempt<4;attempt++){
+  const controller=new AbortController();
+  const alarm=setTimeout(()=>controller.abort(),45000);
+  try{
+   const r=await fetch('./'+name,{credentials:'same-origin',cache:'no-store',signal:controller.signal,redirect:'error'});
+   if(r.status===401||r.status===403)throw Error('auth');
+   if(!r.ok)throw Error('network');
+   const box=new Uint8Array(await r.arrayBuffer());
+   if(box.byteLength!==size+28)throw Error('network');
+   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:box.slice(0,12),additionalData:encoder.encode(name)},key,box.subarray(12));
+   if(plain.byteLength!==size)throw Error('mismatch');
+   parts.set(name,plain);
+   return plain;
+  }catch(e){
+   if(e.message==='auth')throw e;
+   if(attempt===3)throw Error('network');
+   await pause(450*(attempt+1));
+  }finally{clearTimeout(alarm)}
+ }
+}
+async function read(i,inds){
+ if(buffers.has(i)){rows[i].textContent='原件校验通过';return buffers.get(i);}
+ const file=M.files[i],segments=file.parts;
+ let head=0,fail;
+ const work=async()=>{
+  while(head<segments.length&&!fail){
+   const [name,size]=segments[head++];
+   try{
+    await fetchPart(name,size);
+    msg('正在接收文件　'+progress(inds),file.name);
+   }catch(e){fail=e}
+  }
+ };
+ await Promise.all([work(),work(),work()]);
+ if(fail)throw fail;
+ const blob=new Blob(segments.map(([name])=>parts.get(name)),{type:file.name.endsWith('.png')?'image/png':file.name.endsWith('.html')?'text/html;charset=utf-8':'text/plain;charset=utf-8'});
+ for(const [name] of segments)parts.delete(name);
+ if(blob.size!==file.size||await hash(await blob.arrayBuffer())!==file.sha)throw Error('mismatch');
+ buffers.set(i,blob);rows[i].textContent='原件校验通过';
+ return blob;
+}
+async function packageAll(){
+ const out=[];
+ M.files.forEach((f,i)=>out.push(b64(M.seps[i]),buffers.get(i)));
+ out.push(b64(M.seps[M.files.length]));
+ const blob=new Blob(out,{type:'application/zip'});
+ if(blob.size!==M.archive.size||await hash(await blob.arrayBuffer())!==M.archive.sha)throw Error('mismatch');
+ return blob;
+}
+async function write(handle,blob,sha){
+ const dest=await handle.createWritable();
+ try{await dest.write(blob);await dest.close()}
+ catch(e){try{await dest.abort()}catch{} throw e}
+ const f=await handle.getFile();
+ if(f.size!==blob.size||await hash(await f.arrayBuffer())!==sha)throw Error('verify');
+}
+async function freshFolder(parent){
+ for(let n=1;n<=300;n++){
+  const label=M.label+(n===1?'':' ('+n+')');
+  try{await parent.getDirectoryHandle(label)}
+  catch(e){
+   if(e.name==='NotFoundError')return parent.getDirectoryHandle(label,{create:true});
+   if(e.name!=='TypeMismatchError')throw e;
+  }
+ }
+ throw Error('conflict');
+}
+async function save(kind,i){
+ if(busy||!key)return;
+ const indexes=kind==='single'?[i]:M.files.map((_,k)=>k);
+ const desc=kind==='single'?M.files[i]:M.archive;
+ const fileMode=kind!=='dir';
+ let dest=null;prev=null;
+ controls(true);
+ bar.hidden=true;
+ try{
+  if(!fileMode){
+   msg('请选择保存位置','请选择普通文件夹并允许写入。若系统不允许直接选择「下载」或磁盘根目录，请选其中的子文件夹。');
+   dest=await window.showDirectoryPicker({id:'creator-folder',mode:'readwrite',startIn:'downloads'});
+  }else if(canSave){
+   msg('请选择文件的保存位置','请在 Windows 保存窗口中确认文件名。');
+   dest=await window.showSaveFilePicker({id:'creator-assets',suggestedName:desc.name,startIn:'downloads'});
+  }
+  chooseLabels(indexes);
+  msg('正在接收文件　'+progress(indexes),'请保持页面打开。已通过校验的分块会在本页保留，方便重试。');
+  for(const n of indexes){await read(n,indexes)}
+  bar.value=100;
+  if(!fileMode){
+   const folder=await freshFolder(dest);
+   prev=[dest.name,folder.name].filter(Boolean).join(' / ');
+   const order=[...indexes.slice(1),indexes[0]];
+   let count=0;
+   for(const n of order){
+    const f=M.files[n];
+    msg('正在写入并回读校验　'+(++count)+' / '+indexes.length,f.name);
+    const h=await folder.getFileHandle(f.name,{create:true});
+    if((await h.getFile()).size!==0)throw Error('conflict');
+    await write(h,buffers.get(n),f.sha);
+    rows[n].textContent='已保存 · 回读一致';
+   }
+   msg('已保存八份文件，校验全部通过。','保存位置　'+prev,'good');
+  }else{
+   msg('正在校验文件内容…',desc.name);
+   const blob=kind==='single'?buffers.get(i):await packageAll();
+   if(dest){
+    await write(dest,blob,desc.sha);
+    msg('已保存并通过回读校验。',dest.name+(kind==='zip'?'　请先解压，再打开 00 网页。':''),'good');
+    indexes.forEach(n=>rows[n].textContent=kind==='single'?'已保存 · 回读一致':'已存入 ZIP · 回读一致');
+   }else{
+    const href=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=href;a.download=desc.name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(href),90000);
+    msg('已将文件交给浏览器下载。','请按 Ctrl + J 查看下载结果。若没有出现下载，请用电脑上的 Edge 或 Chrome 打开原链接。');
+   }
+  }
+ }catch(e){
+  const msg1=e?.message||'';
+  if(e.name==='AbortError'&&!dest)msg('已取消选择，可以重新选择位置。');
+  else if((e.name==='NotAllowedError'||e.name==='SecurityError'||e.name==='AbortError')&&prev)msg('有文件未能写入。','请点「打包下载 ZIP」保存整套，再解压。部分文件可能已保存到 '+prev+'。','error');
+  else if(e.name==='NotAllowedError'||e.name==='SecurityError')msg('浏览器没有授予写入权限。','请在 Edge 或 Chrome 新标签中打开链接，选择一个专用子文件夹。也可以点「打包下载 ZIP」。','error');
+  else if(msg1==='network'||msg1==='auth')msg('文件传输中断，尚未完成保存。','请更换网络后再次点击，已校验的分块会在本页面保留。','error');
+  else if(msg1==='mismatch'||msg1==='verify')msg('文件校验失败，请重试。','本次文件未确认保存完整，请刷新页面再试。','error');
+  else msg('未能完成保存。','请检查磁盘空间及文件夹权限，也可以选择另一位置或打包下载。'+(prev?' 部分文件可能已保存到 '+prev+'。':''),'error');
+ }finally{controls(false)}
+}
+btn.addEventListener('click',()=>save('dir'));
+zip.addEventListener('click',()=>save('zip'));
+singles.forEach((b,i)=>b.addEventListener('click',()=>save('single',i)));
+id('verify').addEventListener('click',()=>unlock(id('full').value));
+id('full').addEventListener('keydown',e=>{if(e.key==='Enter')unlock(e.target.value)});
+window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=''}});
+unlock(location.hash);
+
+
+</script>
+</body>
+</html>
